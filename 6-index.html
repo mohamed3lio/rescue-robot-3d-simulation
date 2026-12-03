@@ -1,0 +1,37 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rescue-1 | Autonomous Drowning Rescue Robot 3D Simulation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#000;font-family:ui-monospace,Menlo,Consolas,monospace;color:#d8fff0}
+#app,#ov{position:fixed;inset:0;width:100%;height:100%}#ov{pointer-events:none}
+.p{position:fixed;background:rgba(6,16,26,.62);backdrop-filter:blur(10px);border:1px solid rgba(80,255,190,.25);border-radius:12px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#title{top:12px;left:12px;max-width:340px}#title h1{margin:0;font-size:15px;letter-spacing:.12em;color:#35ffb0}#title small{opacity:.7;font-size:11px}
+#stage{margin:8px 0 6px;font-size:13px;font-weight:700}#stage.ok{color:#35ffb0}#stage.alert{color:#ff4d6a;animation:b 1s infinite}@keyframes b{50%{opacity:.45}}
+.barw{height:8px;background:#0c2a30;border-radius:5px;overflow:hidden}#bar{height:100%;width:0;background:linear-gradient(90deg,#00e0ff,#35ffb0);transition:width .2s}
+#pct{float:right;font-size:12px}.g{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:11px;margin-top:8px}.g b{color:#fff;text-align:right}
+#log{margin-top:8px;font-size:10.5px;line-height:1.45}.ln{opacity:.85}.ln.bad{color:#ff6b81}.ln.ok{color:#7bffc4}
+#ctl{top:12px;right:12px;width:250px;max-height:calc(100vh - 24px);overflow:auto;font-size:11px}
+#ctl h3{margin:10px 0 6px;font-size:10px;letter-spacing:.15em;color:#35ffb0;font-weight:600}#ctl h3:first-child{margin-top:0}
+button{font:inherit;color:#d8fff0;background:rgba(53,255,176,.08);border:1px solid rgba(53,255,176,.35);border-radius:8px;padding:6px 8px;cursor:pointer}button:hover,button.on{background:rgba(53,255,176,.28)}
+.row{display:flex;flex-wrap:wrap;gap:5px}#go{width:100%;padding:11px;margin-bottom:6px;background:#c1121f;border-color:#ff4d6a;font-weight:800;letter-spacing:.08em;color:#fff}#go:hover{background:#e5283a}
+label{display:flex;justify-content:space-between;align-items:center;margin:5px 0}input[type=range]{width:120px;accent-color:#35ffb0}
+#mmw{bottom:12px;right:12px;padding:8px}#mm{width:210px;height:140px;display:block;border-radius:6px}#mmw small{font-size:10px;opacity:.7}
+#hide{position:fixed;left:12px;bottom:12px;z-index:5}.min .p:not(#mmw){display:none}
+#help{bottom:12px;left:60px;font-size:10px;opacity:.8;padding:8px 10px}
+@media(max-width:700px){.mob #ctl{display:none}.mob.showctl #ctl{display:block;top:auto;bottom:60px;right:12px;max-height:55vh}.mob.showctl #title{display:none}#ctl{width:200px;font-size:10px}#title{max-width:210px;padding:8px}#mm{width:140px;height:95px}#help{display:none}.g{font-size:10px}}
+</style></head><body>
+<div id="app"></div><canvas id="ov"></canvas>
+<div class="p" id="title"><h1>RESCUE-1 · روبوت إنقاذ الغرق الذكي</h1><small>Autonomous AI Drowning Rescue · YOLO-RescueNet v4 · 4 beach cameras</small>
+<div id="stage" class="ok">SCANNING BEACH</div><div class="barw"><div id="bar"></div></div><div style="margin-top:4px;font-size:11px">MISSION <span id="pct">0%</span></div>
+<div class="g"><span>People tracked</span><b id="cnt">0</b><span>Robot speed</span><b id="spd">0</b><span>Distance to victim</span><b id="dst">--</b><span>ETA</span><b id="eta">--</b><span>Rescued</span><b id="resc">0</b><span>Waves</span><b id="wv">-</b><span>Weather</span><b id="wx">-</b><span>FPS</span><b id="fps">60</b></div>
+<div id="log"></div></div>
+<div class="p" id="ctl">
+<button id="go">⚠ TRIGGER DROWNING (Space)</button>
+<h3>CAMERA VIEW</h3><div class="row"><button data-view="cine" class="on">1 Cinematic</button><button data-view="orbit">2 Free orbit</button><button data-view="chase">3 Chase</button><button data-view="pov">4 AI Cam POV</button><button data-view="top">5 Top</button><button data-view="close">6 Close-up</button></div>
+<h3>TIME OF DAY</h3><div class="row"><button data-time="45">Noon</button><button data-time="6">Sunset</button><button data-time="-14">Night</button></div><label>Sun<input id="tod" type="range" min="-14" max="60" value="38"></label>
+<h3>SEA &amp; WEATHER</h3><label>Wave height<input id="wave" type="range" min="0.3" max="3" step="0.1" value="1"></label><label>Storm + rain<input id="storm" type="checkbox"></label>
+<h3>SIMULATION</h3><label>Crowd <span id="crowdv">46</span><input id="crowd" type="range" min="10" max="100" value="46"></label><label>Robot speed<input id="speed" type="range" min="6" max="30" value="16"></label>
+<label>Auto-drowning events<input id="auto" type="checkbox" checked></label><label>AI vision overlay<input id="aiov" type="checkbox" checked></label><label>Slow motion<input id="slow" type="checkbox"></label></div>
+<div class="p" id="mmw"><canvas id="mm" width="420" height="280"></canvas><small>AI radar · sea on top · white = cameras · cyan = robot</small></div>
+<button id="hide">☰</button>
+<div class="p" id="help">Keys 1-6 views · Space trigger · drag to orbit in view 2</div>
+<script src="bundle.js"></script></body></html>
