@@ -4,8 +4,6 @@
 
 Live demo: https://mohamed3lio.github.io/rescue-robot-3d-simulation/
 
-![preview](preview.png)
-
 ## What it simulates
 - Beach, animated sea with waves, day / sunset / night, storm with rain and lightning
 - 4 pole cameras with scan cones running an AI detector (bounding boxes, confidence, labels)
